@@ -7,7 +7,7 @@ describe('dashboard status', () => {
   })
 
   it('shows an operational state for a healthy service', () => {
-    expect(getServiceState(true)).toBe('Broken')
+    expect(getServiceState(true)).toBe('Operational')
   })
 
   it('shows an alert state for an unhealthy service', () => {
