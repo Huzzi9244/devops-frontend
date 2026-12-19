@@ -33,7 +33,7 @@ pipeline {
       steps {
         sh '''docker rm -f frontend-live || true
 docker run -d --name frontend-live -p 8085:80 "$IMAGE:latest"
-curl --fail http://localhost:8085/'''
+curl --retry 10 --retry-delay 2 --retry-all-errors --fail http://127.0.0.1:8085/'''
       }
     }
   }
